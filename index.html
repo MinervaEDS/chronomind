@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChronoMind</title>
+<meta name="claude:search" content="Website for ChronoMind, a student-designed sleep-timing app concept for adults aged 40 to 65. Six pages: Home, Our Story, Solution, Impact, Team and Contact. Navy, lavender and mint design with a 28-night sleep chart, an app mockup and a try-it weekend drift calculator. Conrad Challenge team site, startup landing page.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+:root{--navy:#1a1b62;--deep:#13144c;--iris:#3f3fae;--lav:#b6a9f0;--mist:#f2f0fd;--mint:#7fe8c6;--pink:#f7c3dc;--ink:#1c1d42;--soft:#555779;--line:#dcd8f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(27px,3.4vw,40px)}h3{font-size:20px;line-height:1.3;letter-spacing:0}
+h1:focus{outline:0}
+p{margin:0;max-width:66ch}a{color:var(--iris);text-underline-offset:3px}
+ul,ol,dl,dd,figure{margin:0;padding:0}li{list-style:none}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.band>*{max-width:1180px;margin-inline:auto}
+.night{background:var(--navy);color:#fff}.night a{color:var(--mint)}.mist{background:var(--mist)}
+.lead{font-size:clamp(18px,1.7vw,20px);line-height:1.55}
+.stack>*+*{margin-top:18px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);align-items:center}
+.note{font-size:14px;line-height:1.5;color:var(--soft)}.night .note,.out .note{color:#cfc9f5}.night .scr .note{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:99px;border:2px solid var(--navy);background:var(--navy);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.night .btn,.out .btn{background:var(--mint);border-color:var(--mint);color:var(--deep)}.night .btn.alt,.out .btn.alt{background:none;border-color:var(--lav);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid #ff7fb8;outline-offset:3px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:10px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:11px;font:700 22px Montserrat,sans-serif;color:var(--navy);text-decoration:none}.brand img{width:42px;height:auto}
+nav{display:flex;gap:clamp(14px,2.2vw,30px);overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;color:var(--soft);font-weight:500;font-size:16px;text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{color:var(--navy)}nav a[aria-current]{color:var(--navy);font-weight:600;border-color:var(--mint)}
+@media(max-width:700px){header{padding-bottom:0}nav{width:100%;justify-content:space-between;gap:10px}nav a{font-size:14px}}
+</style>
+<header>
+  <a class="brand" href="#home"><img src="logo.png" alt="" width="42" height="43">ChronoMind</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#our-story">Our Story</a><a href="#solution">Solution</a><a href="#impact">Impact</a><a href="#team">Team</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="page">
+<style>
+#hero{padding-block:clamp(36px,5vw,72px)}#hero .two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+@media(max-width:820px){#hero .two{grid-template-columns:minmax(0,1fr)}}
+#hero .lead{color:#dcd8fa}
+.plot{position:relative;padding:26px 0 0 58px}
+.hours{position:absolute;inset:0 0 0 58px}.hours span{position:absolute;top:0;bottom:0;border-left:1px solid #ffffff24;font-size:13px;line-height:1;color:#cfc9f5;white-space:nowrap}
+.hours b{font-weight:500;position:absolute;transform:translateX(-50%)}
+.week{position:relative;display:grid;gap:4px;padding-block:5px}.week::before{content:attr(data-w);position:absolute;left:-58px;top:50%;transform:translateY(-50%);font-size:13px;color:#cfc9f5}
+.nt{position:relative;height:clamp(7px,.75vw,9px)}.nt i{position:absolute;inset-block:0;border-radius:9px;background:var(--lav);transition:left .7s cubic-bezier(.3,.8,.3,1)}.nt.free i{background:var(--mint)}
+.read{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:18px}
+.seg{display:inline-flex;border:2px solid var(--lav);border-radius:99px;padding:3px}.seg button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}.seg [aria-pressed=true]{background:var(--lav);color:var(--deep)}
+.read strong{font:700 26px Montserrat,sans-serif;display:block;line-height:1.2}
+.key{display:inline-block;width:20px;height:9px;border-radius:9px;margin-right:6px}
+</style>
+<div class="band night" id="hero"><div class="two">
+  <div class="stack">
+    <h1 tabindex="-1">Helping your mind last as long as you do.</h1>
+    <p class="lead">ChronoMind is a phone app we are building for adults aged 40 to 65. It turns the sleep data your watch or ring already collects into a picture of your rhythm, then coaches one small habit at a time.</p>
+    <div class="row"><a class="btn" href="#solution">See how it works</a><a class="btn alt" href="#our-story">Read our story</a></div>
+  </div>
+  <figure>
+    <div class="plot"><div class="hours" id="hours" aria-hidden="true"></div><div id="nights" role="img" aria-label="Chart of 28 nights of sleep. In the drifting rhythm, free nights run later than work nights. In the steady rhythm they line up."></div></div>
+    <div class="read"><div class="seg" role="group" aria-label="Choose a rhythm"><button id="r-drift" aria-pressed="true">Drifting</button><button id="r-steady" aria-pressed="false">Steady</button></div>
+    <div aria-live="polite"><strong id="drift"></strong><span class="note">weekend drift, same hours of sleep</span></div></div>
+    <figcaption class="note" style="margin-top:14px"><i class="key" style="background:var(--lav)"></i>work nights &nbsp; <i class="key" style="background:var(--mint)"></i>free nights. Illustrative data, not a real person.</figcaption>
+  </figure>
+</div></div>
+
+<style>
+.life{margin-top:40px}.life .bar{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden}.life .bar div{padding:22px clamp(14px,2.4vw,30px)}
+.life .a{background:var(--mint);color:var(--deep)}.life .b{background:var(--mist)}.life h3{margin-bottom:6px}
+@media(max-width:560px){.life .bar{grid-template-columns:1fr}}
+.gives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:40px}.gives li{border-top:3px solid var(--navy);padding-top:16px}.gives h3{margin-bottom:8px}
+@media(max-width:760px){.gives{grid-template-columns:1fr}}
+</style>
+<div class="band">
+  <div class="stack"><h2>When you sleep matters, not just how long</h2>
+  <p class="lead">Brain changes linked to dementia can begin 20 years or more before symptoms (<a href="https://www.alz.org/facts">Alzheimer’s Association, 2026</a>). Midlife is a good time to build steady habits, yet most tools show up after someone is already worried.</p></div>
+  <div class="life"><div class="bar">
+    <div class="a"><h3>Ages 40 to 65</h3><p>When daily habits may matter. ChronoMind starts here.</p></div>
+    <div class="b"><h3>Later, once memory is a concern</h3><p>When memory tests and blood tests usually come in.</p></div>
+  </div></div>
+</div>
+<div class="band mist">
+  <h2>What ChronoMind does differently</h2>
+  <ul class="gives">
+    <li><h3>Looks at weeks, not one night</h3><p>A single bad night means little. We look at how your timing holds together over two to four weeks.</p></li>
+    <li><h3>Works with what you own</h3><p>It is designed to read from most watches and rings. No wearable? A 10-second morning diary works too.</p></li>
+    <li><h3>Shows its evidence</h3><p>Every tip opens to the published study behind it, so you can check it yourself.</p></li>
+  </ul>
+</div>
+<div class="band night"><div class="two">
+  <div class="stack"><h2>Where we are today</h2><p class="lead">The platform is in development. Next is an ethics-approved coaching pilot with 30 to 60 adults in 2027, followed by a planned US launch in 2028.</p></div>
+  <div class="row"><a class="btn" href="#contact">Get involved</a><a class="btn alt" href="#impact">See the evidence</a></div>
+</div></div>
+</section>
+
+<!-- ============ OUR STORY ============ -->
+<section id="our-story" class="page">
+<div class="band night"><div class="two">
+  <div class="stack"><h1 tabindex="-1">What can people do before memory fades?</h1><p class="lead">That question brought five students together. ChronoMind is our answer: help adults steady the timing of their sleep while they still have decades ahead of them.</p></div>
+  <img src="logo.png" alt="ChronoMind logo: a clock face, half brain and half night sky" style="width:min(300px,64%);height:auto;border-radius:50%;border:12px solid #fff;margin-inline:auto">
+</div></div>
+<div class="band"><div class="two" style="align-items:start">
+  <h2>It started with a study across eight countries</h2>
+  <div class="stack">
+    <p class="lead">Before ChronoMind, team member Arka Samatham ran a four-week study with 360 people in 8 countries and built an original app.</p>
+    <p>That work raised a practical problem. Sleep trackers hand people a nightly score. Memory tests come after someone is already concerned. Between those two, adults in midlife have no simple tool that follows their sleep timing over weeks and helps them change it.</p>
+    <p>We formed ChronoMind through the YRI Fellowship to fill that gap. The platform, the AI coach, the pilot plan and the business model are new work by the whole team for the 2026–2027 Conrad Challenge.</p>
+  </div>
+</div></div>
+<style>
+.mvv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}.mvv p{font:600 clamp(20px,2.2vw,26px)/1.35 Montserrat,sans-serif;margin-top:12px;color:var(--navy)}.mvv h2{font-size:19px;color:var(--iris)}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;padding-top:32px;border-top:2px solid var(--lav)}.vals h3{margin-bottom:6px}
+@media(max-width:760px){.mvv,.vals{grid-template-columns:1fr}}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px}.road li{border-top:4px solid var(--lav);padding:22px 20px 0 0;position:relative}.road li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--lav)}.road li.now{border-color:var(--mint)}.road li.now::before{background:var(--mint)}.road h3{font-size:24px}
+@media(max-width:760px){.road{grid-template-columns:1fr}.road li{border-top:0;border-left:4px solid var(--lav);padding:0 0 30px 26px;margin-left:8px}.road li::before{top:4px;left:-12px}}
+</style>
+<div class="band mist">
+  <div class="mvv"><div><h2>Our mission</h2><p>Help adults in midlife build steady, brain-healthy sleep timing, one small habit at a time.</p></div>
+  <div><h2>Our vision</h2><p>People act on brain health in their 40s and 50s, not only after symptoms appear.</p></div></div>
+  <div class="vals"><div><h3>Science first</h3><p>We build on published studies and show our sources.</p></div><div><h3>Privacy first</h3><p>We collect only what the app needs and never sell personal data.</p></div><div><h3>Honest claims</h3><p>We make no claim that we cannot back with evidence.</p></div></div>
+</div>
+<div class="band night"><h2>Our road to launch</h2>
+  <ol class="road"><li class="now"><h3>2026</h3><p>Build the prototype, review the research and plan for ethics approval.</p></li><li><h3>2027</h3><p>Run the coaching pilot and validation tests.</p></li><li><h3>2028</h3><p>Launch on the App Store and Google Play in the US.</p></li><li><h3>2029</h3><p>Reach more people through employer wellness plans and clinics.</p></li></ol>
+  <p class="note" style="margin-top:32px">Dates after 2026 are plans. Each stage has to pass its tests before we start the next.</p>
+</div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section id="solution" class="page">
+<style>
+#sol .two{grid-template-columns:minmax(0,6fr) minmax(0,4fr)}
+.steps{display:grid;gap:22px;margin-top:32px}.steps li{display:grid;grid-template-columns:44px 1fr;gap:18px}.steps b{width:44px;height:44px;border-radius:50%;border:2px solid var(--mint);display:grid;place-items:center;font:700 18px Montserrat,sans-serif;color:var(--mint)}.steps p{color:#dcd8fa}
+.phone{width:min(320px,100%);margin-inline:auto;background:#0c0d38;border-radius:46px;padding:11px;box-shadow:0 0 0 2px #5a5bb0,0 30px 0 -14px #13144c}
+.scr{background:#fff;color:var(--ink);border-radius:36px;padding:14px 20px 24px;font-size:14px}.scr::before{content:"";display:block;width:86px;height:22px;border-radius:20px;background:#0c0d38;margin:0 auto 18px}
+.scr h3{font-size:19px}.bars{display:flex;align-items:flex-end;gap:5px;height:74px;margin:16px 0 10px}.bars i{flex:1;border-radius:5px 5px 2px 2px;background:var(--iris)}.bars i.f{background:var(--lav)}
+.scr dl div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.scr dt{font-weight:600}.scr dd{padding:3px 11px;border-radius:99px;background:var(--mint);font-size:13px;font-weight:500;white-space:nowrap}.scr dd.w{background:var(--pink)}
+.scr .todo{background:var(--mist);border-radius:16px;padding:14px 16px;margin-top:16px}.todo strong{display:block;font:700 16px/1.35 Montserrat,sans-serif;color:var(--navy);margin-top:3px}
+@media(max-width:820px){#sol .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band night" id="sol"><div class="two">
+  <div><h1 tabindex="-1">One profile from weeks of sleep. Four habits you can move.</h1>
+  <ol class="steps">
+    <li><b>1</b><div><h3>Connect</h3><p>Link your watch or ring through Apple HealthKit or Google Health Connect, or fill in a 10-second morning diary.</p></div></li>
+    <li><b>2</b><div><h3>Measure</h3><p>Two to four weeks of data show when you sleep, how steady it is and how far weekends drift from weekdays.</p></div></li>
+    <li><b>3</b><div><h3>Coach</h3><p>An AI coach builds a two-week plan and moves one habit at a time, in 15‑minute steps.</p></div></li>
+    <li><b>4</b><div><h3>Share</h3><p>A one-page monthly report you can take to your own doctor, if you choose.</p></div></li>
+  </ol></div>
+  <figure><div class="phone"><div class="scr"><h3>Rhythm Risk Profile</h3><span class="note">4 weeks, 26 of 28 nights</span>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <dl><div><dt>Regularity</dt><dd class="w">Could improve</dd></div><div><dt>Social jet lag</dt><dd class="w">1 h 45 min</dd></div><div><dt>Sleep duration</dt><dd>On track</dd></div><div><dt>Rhythm strength</dt><dd>On track</dd></div></dl>
+    <div class="todo">This week’s step<strong>Wake at 6:45 every day, weekends too.</strong></div></div></div>
+    <figcaption class="note" style="text-align:center;margin:26px auto 0">Concept mockup with illustrative data</figcaption></figure>
+</div></div>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);margin-top:36px;align-items:start}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;padding-bottom:24px}.set+.set{border-top:1px solid var(--line);padding-top:24px}.set h3{grid-column:1/-1}
+.stp span{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}.stp div{display:flex;align-items:center;justify-content:space-between;background:var(--mist);border-radius:99px;padding:4px}.stp button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--navy);font:600 22px/1 Inter,sans-serif;cursor:pointer}.stp button:hover{background:var(--lav)}.stp output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}
+.out{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(22px,3vw,34px)}.out strong{display:block;font:700 clamp(36px,5vw,50px)/1.1 Montserrat,sans-serif;margin:4px 0 20px}.tr{position:relative;height:18px;margin:8px 0 16px;border-radius:9px;background:#ffffff14}.tr i{position:absolute;inset-block:0;border-radius:9px;background:var(--lav);transition:.3s}.tr.f i{background:var(--mint)}
+.out .say{margin:20px 0;font-size:17px}
+@media(max-width:820px){.demo{grid-template-columns:1fr}}@media(max-width:480px){.set{grid-template-columns:1fr}}
+</style>
+<div class="band">
+  <div class="stack"><h2>Try it: how far do your weekends drift?</h2><p class="lead">Social jet lag is the gap between the middle of your sleep on work nights and on free nights. Set your usual times and see yours.</p></div>
+  <div class="demo"><div id="sets"></div>
+    <div class="out"><div aria-live="polite">Your weekend drift<strong id="gap"></strong></div>
+      <span class="note">Work nights</span><div class="tr"><i id="t-w"></i></div><span class="note">Free nights</span><div class="tr f"><i id="t-f"></i></div>
+      <p class="say" id="say"></p><div class="row"><button class="btn" id="step">Take a 15-minute step</button><button class="btn alt" id="reset">Reset</button></div></div></div>
+  <p class="note" style="margin:24px auto 0">This demo shows one of our four measures and is for learning only. It does not assess your health, and nothing you enter is saved or sent.</p>
+</div>
+
+<style>
+.meas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(28px,5vw,64px);margin-top:36px}.meas h3{margin-bottom:6px;color:var(--navy)}@media(max-width:700px){.meas{grid-template-columns:1fr}}
+.never li{padding:14px 0 14px 34px;border-top:1px solid #ffffff2e;position:relative}.never li::before{content:"";position:absolute;left:0;top:25px;width:18px;height:4px;border-radius:4px;background:var(--pink)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}.plans>div{border-radius:24px;padding:clamp(24px,3vw,36px);background:var(--mist)}.plans>div+div{background:var(--lav);color:var(--deep)}.plans strong{display:block;font:700 40px/1.15 Montserrat,sans-serif;margin:6px 0 10px}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+</style>
+<div class="band mist"><div class="stack"><h2>The four things we measure</h2><p class="lead">In lab tests, consumer trackers detected sleep well but were inconsistent on sleep stages (<a href="https://doi.org/10.1093/sleep/zsaa291">Chinoy et al., 2021</a>). So we skip stages and use timing.</p></div>
+  <div class="meas"><div><h3>Sleep Regularity Index</h3><p>How likely you are to be in the same state, asleep or awake, at the same time on back-to-back days. 100 means every day matches.</p></div><div><h3>Social jet lag</h3><p>How far your sleep shifts between work days and free days.</p></div><div><h3>Chronotype</h3><p>Your natural sleep timing, corrected for catching up on sleep on free days.</p></div><div><h3>Relative amplitude</h3><p>The contrast between active days and quiet nights, a sign of how strong your rhythm is.</p></div></div>
+</div>
+<div class="band night"><div class="two" style="align-items:start">
+  <div class="stack"><h2>A coach with firm limits</h2><p class="lead">You will always know the coach is an AI. A separate set of safety rules is designed to check every reply before you see it.</p><p>If someone mentions loud snoring, drowsy driving or low mood, the coach stops coaching and points them to a doctor or crisis line.</p></div>
+  <ul class="never"><li>It never diagnoses.</li><li>It never shows a personal chance of dementia.</li><li>It never advises on medicine.</li><li>It never uses your location or messages.</li><li>It never sells your data or uses it for ads.</li></ul>
+</div></div>
+<div class="band"><h2>Free to start</h2>
+  <div class="plans"><div><h3>Rhythm profile</h3><strong>Free</strong><p>A four-week picture of your sleep timing, with or without a wearable.</p></div><div><h3>Coaching</h3><strong>$59.99 a year</strong><p>The AI coach, a weekly plan and your progress over time.</p></div></div>
+  <p class="note" style="margin:20px auto 0">Planned prices for our 2028 launch.</p>
+</div>
+</section>
+
+<!-- ============ IMPACT ============ -->
+<section id="impact" class="page">
+<style>
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}.big strong{display:block;white-space:nowrap;font:700 clamp(34px,3.7vw,46px)/1.05 Montserrat,sans-serif;color:var(--mint);margin-bottom:10px}@media(max-width:760px){.big{grid-template-columns:1fr}}
+.hr{margin-top:40px;display:grid;gap:26px}.hr li>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-bottom:8px}.hr .t{height:34px;background:var(--mist);border-radius:8px}.hr .t i{display:flex;align-items:center;justify-content:flex-end;height:100%;border-radius:8px;background:var(--iris);color:#fff;font:700 16px Montserrat,sans-serif;padding-right:12px}.hr li>div{margin:0 0 8px}.hr li>.t{margin:0;display:block}
+.tests{margin-top:32px}.tests li{display:grid;grid-template-columns:4fr 6fr;gap:6px 32px;padding:20px 0;border-top:1px solid var(--lav)}@media(max-width:640px){.tests li{grid-template-columns:1fr}}
+.src{margin-top:28px;columns:2;column-gap:56px;font-size:15px;line-height:1.5}.src li{break-inside:avoid;padding-bottom:14px}@media(max-width:760px){.src{columns:1}}
+</style>
+<div class="band night"><div class="stack"><h1 tabindex="-1">Dementia touches millions of families. Help should start earlier.</h1><p class="lead">We are building for the adults who have watched a parent live with dementia and want something practical and private to do now.</p></div>
+  <div class="big"><div><strong>57 million</strong><p>people live with dementia worldwide (<a href="https://www.who.int/news-room/fact-sheets/detail/dementia">WHO</a>)</p></div><div><strong>$409 billion</strong><p>projected US cost of dementia care in 2026, not counting unpaid care (<a href="https://www.alz.org/facts">Alzheimer’s Association</a>)</p></div><div><strong>13 million</strong><p>Americans, nearly, give unpaid dementia care (<a href="https://www.alz.org/facts">Alzheimer’s Association</a>)</p></div></div>
+</div>
+<div class="band"><div class="stack"><h2>What large studies have found</h2><p class="lead">People with irregular, late or short sleep went on to develop dementia at higher rates than the comparison group in each study.</p></div>
+  <ul class="hr" id="hr">
+    <li><div><span><b>Very irregular sleep</b>, compared with typical regularity</span><a href="https://pubmed.ncbi.nlm.nih.gov/38165323/">88,094 UK adults, 2024</a></div><div class="t"><i style="width:53%">53% higher</i></div></li>
+    <li><div><span><b>Daily activity that peaks later</b>, compared with earlier</span><a href="https://pubmed.ncbi.nlm.nih.gov/41461059/">2,183 older US adults, 2026</a></div><div class="t"><i style="width:45%">45% higher</i></div></li>
+    <li><div><span><b>Six hours of sleep or less at age 50</b>, compared with seven</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8058039/">7,959 UK adults, 2021</a></div><div class="t"><i style="width:22%;padding-right:8px;font-size:14px;white-space:nowrap">22%</i></div></li>
+  </ul>
+  <p class="note" style="margin:28px auto 0"><span style="display:block;max-width:80ch"><b>What this does not prove.</b> These studies show a link, not a cause. The three compared different groups, so the bars should not be ranked against each other. Researchers still need to test whether changing sleep timing lowers dementia risk, and ChronoMind does not claim that it does.</span></p>
+</div>
+<div class="band mist"><h2>Who we hope to help</h2>
+  <ul class="gives"><li><h3>Adults planning ahead</h3><p>People aged 40 to 65 who want simple habits they can control.</p></li><li><h3>Family caregivers</h3><p>People caring for a parent with dementia who also think about their own future.</p></li><li><h3>People without a wearable</h3><p>The free profile works with a short diary, so an expensive device is not required.</p></li></ul>
+</div>
+<div class="band"><div class="stack"><h2>How we will know if it works</h2><p class="lead">Each test has a pass mark set in advance. If ChronoMind misses it, we fix the product before moving on.</p></div>
+  <ul class="tests"><li><h3>Is the timing right?</h3><p>Compare the app with a 14-day sleep diary and look for close agreement on most nights.</p></li><li><h3>Is the profile stable?</h3><p>The same person should get a similar profile at weeks 2 and 4, with a reliability score of 0.75 or higher.</p></li><li><h3>Does coaching change habits?</h3><p>A pilot with 30 to 60 adults, registered in advance and approved by an ethics board.</p></li><li><h3>Is the coach safe?</h3><p>50 difficult prompts, including medical questions, with no unsafe or medical advice allowed.</p></li></ul>
+  <p class="note" style="margin:20px auto 0">These tests are planned. We will share the results here.</p>
+</div>
+<div class="band mist"><h2>Sources</h2>
+  <ul class="src">
+    <li>World Health Organization. <a href="https://www.who.int/news-room/fact-sheets/detail/dementia">Dementia: fact sheet</a>. 2026.</li>
+    <li>Alzheimer’s Association. <a href="https://www.alz.org/facts">2026 Alzheimer’s disease facts and figures</a>. Alzheimers Dement. 2026;22.</li>
+    <li>Yiallourou SR, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/38165323/">Association of the Sleep Regularity Index with incident dementia and brain volume</a>. Neurology. 2024;102(2):e208029.</li>
+    <li>Wang W, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/41461059/">Association between circadian rest-activity rhythms and incident dementia in older adults</a>. Neurology. 2026;106(2):e214513.</li>
+    <li>Sabia S, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8058039/">Association of sleep duration in middle and old age with incidence of dementia</a>. Nat Commun. 2021;12:2289.</li>
+    <li>Chinoy ED, et al. <a href="https://doi.org/10.1093/sleep/zsaa291">Performance of seven consumer sleep-tracking devices compared with polysomnography</a>. Sleep. 2021;44(5):zsaa291.</li>
+    <li>Phillips AJK, et al. <a href="https://doi.org/10.1038/s41598-017-03171-4">Irregular sleep/wake patterns are associated with poorer academic performance and delayed circadian and sleep/wake timing</a>. Sci Rep. 2017;7:3216. Sleep Regularity Index.</li>
+    <li>Roenneberg T, et al. <a href="https://doi.org/10.1016/j.cub.2012.03.038">Social jetlag and obesity</a>. Curr Biol. 2012;22(10):939–943.</li>
+    <li>Roenneberg T, et al. <a href="https://doi.org/10.1016/j.cub.2004.11.039">A marker for the end of adolescence</a>. Curr Biol. 2004;14(24):R1038–R1039. Chronotype.</li>
+    <li>How this site was made: Claude, an AI model from Anthropic, helped design, write and code it in December 2026, using the team’s business plan. claude.ai</li>
+  </ul>
+</div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team" class="page">
+<style>
+.ppl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 32px;margin-top:48px}.ppl li{grid-column:span 2}.ppl li:nth-child(4){grid-column:2/span 2}.ppl svg{width:148px;height:148px;display:block;margin-bottom:18px}.ppl h3{font-size:22px}.ppl b{display:block;font-weight:600;color:var(--iris);margin:2px 0 8px}
+@media(max-width:820px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}.ppl li,.ppl li:nth-child(4){grid-column:auto}.ppl svg{width:112px;height:112px}}@media(max-width:480px){.ppl{grid-template-columns:1fr;gap:32px}.ppl li{display:grid;grid-template-columns:88px 1fr;gap:18px}.ppl svg{width:88px;height:88px}}
+</style>
+<div class="band night"><div class="stack"><h1 tabindex="-1">Five students behind ChronoMind</h1><p class="lead">We are Team ChronoMind, competing in Health and Nutrition at the 2026–2027 Conrad Challenge.</p></div></div>
+<div class="band"><ul class="ppl" id="ppl" style="margin-top:0">
+  <li><div><h3>Amogh Holla</h3><b>Team captain</b><p>Leads the team and coordinates our Conrad Challenge submission.</p></div></li>
+  <li><div><h3>Arka Samatham</h3><b>Research</b><p>Ran the earlier 360-person study in 8 countries and built an original app.</p></div></li>
+  <li><div><h3>Niranjan Santhosh</h3><b>Business and finance</b><p>Owns our costs, pricing, revenue model and financial projections.</p></div></li>
+  <li><div><h3>Jai Antil</h3><b>Team member</b></div></li>
+  <li><div><h3>Aneesh Tavvala</h3><b>Team member</b></div></li>
+</ul></div>
+<div class="band mist"><div class="two"><div class="stack"><h2>We are looking for advisors</h2><p class="lead">We plan to work with a sleep physician and a memory-clinic clinician as we prepare our 2027 pilot.</p></div><div><a class="btn" href="#contact">Talk to us</a></div></div></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="page">
+<div class="band night"><div class="two">
+  <div class="stack"><h1 tabindex="-1">Help us build this well</h1><p class="lead">We want to hear from people who know sleep, memory care or midlife better than we do.</p></div>
+  <div class="stack" id="mail"><h2 style="font-size:22px">Email the team</h2><p class="lead" id="addr">Team email coming soon</p></div>
+</div></div>
+<div class="band"><h2>Who we would love to talk to</h2>
+  <ul class="tests"><li><h3>Adults aged 40 to 65</h3><p>Share how you think about sleep and memory in a short interview. We plan to speak with 15 people, including caregivers.</p></li><li><h3>Family caregivers</h3><p>Tell us what would have helped you, or connect us with a local or online support group.</p></li><li><h3>Sleep and memory experts</h3><p>Question our methods. We plan 8 interviews with sleep scientists, neurologists and clinic staff.</p></li><li><h3>Partners</h3><p>Employers, clinics and aging-focused organizations interested in a future pilot.</p></li></ul>
+  <p class="note" style="margin:24px auto 0">Please do not send medical records or private health details. We cannot give medical advice, so take health questions to your doctor.</p>
+</div>
+</section>
+</main>
+
+<style>
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 64px;align-items:center}footer.band{padding-block:48px;background:var(--deep)}footer .brand{color:#fff!important}footer .brand img{width:58px;border-radius:50%;border:3px solid #fff}footer p+p{margin-top:8px}@media(max-width:760px){footer .in{grid-template-columns:1fr}}
+</style>
+<footer class="band night"><div class="in">
+  <div><a class="brand" href="#home"><img src="logo.png" alt="">ChronoMind</a></div>
+  <div class="note"><p>ChronoMind is a wellness concept in development. It is not a medical device and does not diagnose, treat or prevent any disease.</p><p>Student team in the 2026–2027 Conrad Challenge.</p></div>
+</div></footer>
+
+<script>
+{
+/* ---- Edit here ---- */
+const EMAIL = '';   // add the team's email address, for example 'hello@example.com'
+
+const $ = i => document.getElementById(i);
+
+/* Pages */
+const pages = [...document.querySelectorAll('.page')], links = [...document.querySelectorAll('nav a')];
+function show(first){
+  const id = location.hash.slice(1), p = pages.find(x => x.id === id) || pages[0];
+  pages.forEach(x => x.hidden = x !== p);
+  links.forEach(a => a.hash === '#' + p.id ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (!first) { scrollTo(0,0); p.querySelector('h1').focus({preventScroll:true}); }
+}
+addEventListener('hashchange', () => show(false));
+show(true);
+
+const dur = m => { m = Math.round(m); const h = Math.floor(m/60), r = m%60; return h ? h + ' h' + (r ? ' ' + r + ' min' : '') : r + ' min'; };
+
+/* Home chart: hours after midnight, axis 9 pm to 11 am. Same sleep length in both rhythms. */
+const A0 = -3, SPAN = 14, wj = [0,.4,-.3,.5,-.6,.2,-.5,.6,-.2,-.1,.7,-.4,.3,-.6,.1,-.3,.5,-.5,.4,-.2], fj = [-.4,.5,.2,-.6,.6,-.1,-.5,.3];
+let w = 0, f = 0;
+const nights = Array.from({length:28}, (_,i) => {
+  const free = i%7 === 4 || i%7 === 5, j = free ? fj[f++] : wj[w++];
+  return {free, len:(free ? 8 : 7.5) + (i%3-1)*.25, drift:(free ? 5 : 3.25) + j, steady:(free ? 3.5 : 3.25) + j*.18};
+});
+$('hours').innerHTML = [['midnight',0],['3 am',3],['6 am',6],['9 am',9]].map(([t,h]) => `<span style="left:${(h-A0)/SPAN*100}%"><b>${t}</b></span>`).join('');
+$('nights').innerHTML = [0,1,2,3].map(k => `<div class="week" data-w="Week ${k+1}">${nights.slice(k*7,k*7+7).map(n => `<div class="nt${n.free?' free':''}"><i style="width:${n.len/SPAN*100}%"></i></div>`).join('')}</div>`).join('');
+const bars = [...document.querySelectorAll('.nt i')], avg = a => a.reduce((x,y) => x+y,0)/a.length;
+function rhythm(k){
+  nights.forEach((n,i) => bars[i].style.left = (n[k]-n.len/2-A0)/SPAN*100 + '%');
+  $('drift').textContent = dur((avg(nights.filter(n => n.free).map(n => n[k])) - avg(nights.filter(n => !n.free).map(n => n[k])))*60);
+  $('r-drift').setAttribute('aria-pressed', k === 'drift'); $('r-steady').setAttribute('aria-pressed', k === 'steady');
+}
+$('r-drift').onclick = () => rhythm('drift'); $('r-steady').onclick = () => rhythm('steady');
+rhythm('drift');
+
+/* Phone mockup bars */
+$('bars').innerHTML = [68,80,54,94,72,84,46,88,76,64,90,80,70,82].map((h,i) => `<i class="${i%7>4?'f':''}" style="height:${h}%"></i>`).join('');
+
+/* Weekend drift demo: minutes after 6 pm */
+const START = {ws:330, we:780, fs:420, fe:900};
+let t = {...START};
+const clock = m => { const x = (m + 1080) % 1440, h = Math.floor(x/60); return (h%12||12) + ':' + String(x%60).padStart(2,'0') + (h < 12 ? ' am' : ' pm'); };
+const ctl = (id,l) => `<div class="stp"><span>${l}</span><div><button data-k="${id}" data-d="-15" aria-label="${l}, 15 minutes earlier">−</button><output id="o-${id}"></output><button data-k="${id}" data-d="15" aria-label="${l}, 15 minutes later">+</button></div></div>`;
+$('sets').innerHTML = `<div class="set"><h3>Work nights</h3>${ctl('ws','Asleep by')}${ctl('we','Awake at')}</div><div class="set"><h3>Free nights</h3>${ctl('fs','Asleep by')}${ctl('fe','Awake at')}</div>`;
+const gap = () => (t.fs + t.fe)/2 - (t.ws + t.we)/2;
+function draw(){
+  for (const k in t) $('o-'+k).textContent = clock(t[k]);
+  const g = gap(), bar = (e,a,b) => { e.style.left = a/1200*100 + '%'; e.style.width = (b-a)/1200*100 + '%'; };
+  $('gap').textContent = Math.abs(g) < 1 ? 'None' : dur(Math.abs(g));
+  bar($('t-w'),t.ws,t.we); bar($('t-f'),t.fs,t.fe);
+  const s = Math.sign(g)*-15, n = Math.ceil(Math.abs(g)/15), done = Math.abs(g) < 15;
+  $('say').textContent = done ? 'Your work nights and free nights line up. This week’s step: keep the same wake time.'
+    : `A first step: on free nights, fall asleep by ${clock(t.fs+s)} and wake at ${clock(t.fe+s)}. That is 15 minutes ${s < 0 ? 'earlier' : 'later'} than now${n > 1 ? `, the first of about ${n} small steps` : ''}.`;
+  $('step').disabled = done; $('step').style.opacity = done ? .45 : 1;
+}
+$('sets').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  const n = {...t}; n[b.dataset.k] += +b.dataset.d;
+  if (n.ws < 0 || n.fs < 0 || n.we > 1200 || n.fe > 1200 || n.we - n.ws < 180 || n.fe - n.fs < 180) return;
+  t = n; draw(); };
+$('step').onclick = () => { const s = Math.sign(gap())*-15; t.fs += s; t.fe += s; draw(); };
+$('reset').onclick = () => { t = {...START}; draw(); };
+draw();
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({t}));
+hot?.ready?.(d => { if (d?.t && Object.keys(START).every(k => Number.isFinite(d.t[k]))) { t = d.t; draw(); } });
+
+/* Team portraits in the logo's two halves; swap for photos when ready */
+document.querySelectorAll('#ppl li').forEach(li => {
+  li.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0a50 50 0 0 0 0 100z" fill="#b6a9f0"/><path d="M50 0a50 50 0 0 1 0 100z" fill="#1a1b62"/><circle cx="50" cy="38" r="15" fill="#f2f0fd"/><path d="M22 82a28 26 0 0 1 56 0z" fill="#f2f0fd"/></svg>`);
+});
+
+/* Contact */
+if (EMAIL) { const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL; $('addr').replaceChildren(a); }
+}
+</script>
+</body>
+</html>
